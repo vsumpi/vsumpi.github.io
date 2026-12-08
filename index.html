@@ -442,18 +442,18 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-dashed rule-muted">
         <div class="text-xs font-bold uppercase ink-blue">
           // MARKDOWN SOURCE: VSUMPI-CV.MD (EDITABLE &amp; EXPORTABLE)
+    <!-- 3B. READ-ONLY RENDERED MARKDOWN CV VIEW (Managed directly from CV_MARKDOWN_SOURCE in code) -->
+    <section id="cv-markdown-view" class="hidden no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-dashed rule-muted">
+        <div class="text-xs font-bold uppercase ink-blue">
+          // MARKDOWN RENDER: VSUMPI-CV.MD (CODEBASE SOURCE)
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="btn-md-submode" onclick="toggleMdSubmode()" class="tw-btn">[PREVIEW RENDERED .MD]</button>
           <button type="button" onclick="copyCvMarkdown()" class="tw-btn tw-btn-blue">[+] COPY .MD</button>
         </div>
       </div>
 
-      <textarea id="cv-md-textarea" rows="24"
-        class="w-full p-3.5 border rule-solid paper-bright text-xs sm:text-[0.82rem] leading-relaxed focus:outline-none resize-y"
-        spellcheck="false"></textarea>
-
-      <div id="cv-md-rendered" class="hidden p-4 border rule-solid paper-bright md-typed"></div>
+      <div id="cv-md-rendered" class="p-4 border rule-solid paper-bright md-typed"></div>
     </section>
 
     <!-- 4. FOOTER & GITHUB PAGES CNAME REROUTE NOTE -->
@@ -474,7 +474,7 @@
   <script>
     const CV_MARKDOWN_SOURCE = `# ZSOMBOR VARGA (@vsumpi)
 **IT Service Desk Administrator**
-Location: Pest, Hungary
+Location: Pécel / Fót / Budapest, Hungary
 LinkedIn: https://www.linkedin.com/in/vsumpi/
 GitHub: https://github.com/vsumpi
 
@@ -528,8 +528,6 @@ Hands-on IT Service Desk Administrator experienced in L1/L2 technical support, S
 ## LANGUAGES
 * **Hungarian:** Native
 * **English:** Professional Working Proficiency`;
-
-    let mdPreviewActive = false;
 
     function showStatus(message) {
       const statusBar = document.getElementById("status-bar");
@@ -585,35 +583,13 @@ Hands-on IT Service Desk Administrator experienced in L1/L2 technical support, S
       }
     }
 
-    function toggleMdSubmode() {
-      const textarea = document.getElementById("cv-md-textarea");
-      const rendered = document.getElementById("cv-md-rendered");
-      const btn = document.getElementById("btn-md-submode");
-
-      mdPreviewActive = !mdPreviewActive;
-
-      if (mdPreviewActive) {
-        rendered.innerHTML = marked.parse(textarea.value);
-        textarea.classList.add("hidden");
-        rendered.classList.remove("hidden");
-        btn.textContent = "[EDIT RAW .MD]";
-        btn.classList.add("tw-btn-blue", "active");
-      } else {
-        rendered.classList.add("hidden");
-        textarea.classList.remove("hidden");
-        btn.textContent = "[PREVIEW RENDERED .MD]";
-        btn.classList.remove("tw-btn-blue", "active");
-      }
-    }
-
     function copyCvMarkdown() {
-      const textarea = document.getElementById("cv-md-textarea");
-      copyPlainText(textarea.value, "MARKDOWN CV COPIED");
+      copyPlainText(CV_MARKDOWN_SOURCE, "MARKDOWN CV COPIED");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("year").textContent = new Date().getFullYear();
-      document.getElementById("cv-md-textarea").value = CV_MARKDOWN_SOURCE;
+      document.getElementById("cv-md-rendered").innerHTML = marked.parse(CV_MARKDOWN_SOURCE);
     });
   </script>
 </body>
