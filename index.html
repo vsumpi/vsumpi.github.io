@@ -1,180 +1,620 @@
 <!DOCTYPE html>
-<!-- 
-    Minden jog fenntartva! A felhasználás joga kizárólag a szerzőé. Nem többszörösíthető és kereskedelmi forgalomba nem hozható!  Email: vsumpi.szemelyes@gmail.com
-    © 2022 Varga Zsombor. All rights reserved.
--->
-<html>
-
+<html lang="en">
 <head>
-    <title>Esemény neve</title>
-    <meta charset="UTF-8">
-    <meta name="keywords" content="HTML, CSS, JavaScript">
-    <meta name="author" content="Varga Zsombor">
-    <meta name="viewport" content="width=device-width">
-    <!--<link rel="stylesheet" type="text/css" href="style.css">-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="./style.css">
-    <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSUMPI-CV-2026 // Zsombor Varga</title>
 
-    <script>
-        //VÁLTOZÓK
-        var ido;
-        var rajtIdo;
-        var idoKulonbseg;
-        var versenyzoKulonbseg;
-        var elsoHelyezet;
-        var elsoBeert = false;
-        var b;
-        var d;
-        let ms;
-        var kulonbseg;
-        let gombNyomas = 0;
-        let autoInt = 1;
-        //ÓRA
-        setInterval(myTimer, 100);
-        function myTimer() {
-            d = new Date();
-            ido = d.toLocaleTimeString({ hour: '2-digit', minute: '2-digit' });
-            document.getElementById("pontosIdo").innerHTML = "<strong>Pontos idő:</strong> " + ido;
-        };
-        //KIÍRJA AZ ADOTT ADATOKAT
-        function logolas() {
-            //befutoSzam = document.getElementById("befutoSzamMezo").value;
-            idoKivonas();
-            elsoHely();
-            document.getElementById("utolso").innerHTML = "<strong>" + "Utolsó idő: " + "</strong>" + "Sorszám:" + autoInt + " Idő: " + ido;
-            var teljesítésIdeje = parseMillisecondsIntoReadableTime(kulonbseg);
-            var elsoHelyKulonbseg = parseMillisecondsIntoReadableTime(versenyzoKulonbseg);
-            //document.getElementById("befutoSzamMezo").value = "";
-            if (elsoBeert == true) {
-            	//logHelye = table where all data is saved if "log" pressed
-                document.getElementById("logHelye").innerHTML += "<tr>" + "<td>" + autoInt + "</td>" + "<td>" + ido + "</td>" + "<td>" + teljesítésIdeje.slice(0, -2) + "</td>" + "<td>" + elsoHelyKulonbseg.slice(0, -2) + "</td>" + "</tr>";
-            } else {
-                document.getElementById("logHelye").innerHTML += "<tr>" + "<td>" + autoInt + "</td>" + "<td>" + ido + "</td>" + "<td>" + teljesítésIdeje.slice(0, -2) + "</td>" + "</tr>";
-                elsoHelyezet = d;
-                elsoBeert = true;
-            }
-            autoInt++;
-        };
+  <!-- Monospace Typewriter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-        //KIÍRJA AZ START IDEJE
-        function logstart() {
-            b = new Date();
-            rajtIdo = ido;
-            document.getElementById("rajtIdo").innerHTML = "<strong>Rajt ideje:</strong> " + rajtIdo;
-            document.getElementById("logStartGomb").style.display = "none";
-            document.getElementById("tartalom").style.display = "block";
-        };
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        function idoKivonas() {
-            kulonbseg = (b.getTime() - d.getTime()) * -1;
-        }
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-        function parseMillisecondsIntoReadableTime(Milliseconds) {
-            //Get hours from Milliseconds
-            var hours = Milliseconds / (1000 * 60 * 60);
-            var absoluteHours = Math.floor(hours);
-            var h = absoluteHours > 9 ? absoluteHours : '0' + absoluteHours;
+  <style>
+    /* ==========================================================================
+       VINTAGE TYPEWRITER ON LIGHT BROWN PAPER — STRICT DESIGN TOKENS
+       Zero rounded corners, zero drop-shadow SaaS cards, pure ink & paper grain.
+       ========================================================================== */
+    :root {
+      --paper-base: #e2d5be;
+      --paper-shade: #d7c7ab;
+      --paper-light: #ebe0cc;
+      --ink-primary: #1f1d1a;
+      --ink-faded: #524c44;
+      --ink-blueprint: #1d4e89;
+      --ink-blueprint-hover: #143661;
+      --margin-red: rgba(158, 59, 51, 0.38);
+      --rule-color: rgba(31, 29, 26, 0.35);
+      --rule-dotted: rgba(31, 29, 26, 0.45);
+    }
 
-            //Get remainder from hours and convert to minutes
-            var minutes = (hours - absoluteHours) * 60;
-            var absoluteMinutes = Math.floor(minutes);
-            var m = absoluteMinutes > 9 ? absoluteMinutes : '0' + absoluteMinutes;
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      font-family: 'Courier Prime', 'IBM Plex Mono', 'Courier New', Courier, monospace;
+    }
 
-            //Get remainder from minutes and convert to seconds
-            var seconds = (minutes - absoluteMinutes) * 60;
-            var absoluteSeconds = Math.floor(seconds);
-            var s = absoluteSeconds > 9 ? absoluteSeconds : '0' + absoluteSeconds;
+    html {
+      scroll-behavior: smooth;
+      background-color: #cfc0a5;
+    }
 
-            ////////////////////////////////////////////////////////////////
-            var milliseconds = (seconds - absoluteSeconds) * 1000;
-            var absoluteSeconds = Math.floor(milliseconds);
-            var ms = absoluteSeconds > 9 ? absoluteSeconds : '0' + absoluteSeconds;
+    body {
+      background-color: var(--paper-base);
+      /* Subtle physical kraft/typewriter paper grain */
+      background-image:
+        radial-gradient(rgba(31, 29, 26, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(82, 76, 68, 0.035) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--ink-primary);
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+    }
 
-            return h + ':' + m + ':' + s + ":" + ms;
-        }
+    /* Typed sheet container with classic left ledger margin line */
+    .typewriter-sheet {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      background-color: var(--paper-base);
+      background-image:
+        linear-gradient(90deg, transparent 2.1rem, var(--margin-red) 2.1rem, var(--margin-red) calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+        radial-gradient(rgba(31, 29, 26, 0.04) 1px, transparent 0);
+      background-size: 100% 100%, 14px 14px;
+      border: 1px solid var(--ink-primary);
+      padding: 2rem 1.75rem 2.5rem 3.25rem;
+      position: relative;
+    }
 
+    @media (max-width: 640px) {
+      .typewriter-sheet {
+        margin: 0;
+        border-left: none;
+        border-right: none;
+        background-image:
+          linear-gradient(90deg, transparent 1.15rem, var(--margin-red) 1.15rem, var(--margin-red) calc(1.15rem + 1px), transparent calc(1.15rem + 1px)),
+          radial-gradient(rgba(31, 29, 26, 0.04) 1px, transparent 0);
+        padding: 1.25rem 1rem 2rem 1.85rem;
+      }
+    }
 
-        function elsoHely() {
-            if (elsoBeert == true) {
-                versenyzoKulonbseg = "+" + (d - elsoHelyezet);
-            }
-        }
-        function ExportToExcel(type, fn, dl) {
-            gombNyomas = gombNyomas + 1;
-            var elt = document.getElementById('logHelye');
-            var wb = XLSX.utils.table_to_book(elt, { sheet: "indulo" + gombNyomas });
-            return dl ?
-            XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }):
-            XLSX.writeFile(wb, fn || (document.getElementById("eventTitle").innerHTML + '.' + (type || 'xlsx')));
-            
+    /* Ink & Rule Helpers */
+    .ink-primary { color: var(--ink-primary); }
+    .ink-faded { color: var(--ink-faded); }
+    .ink-blue { color: var(--ink-blueprint); }
+    .rule-solid { border-color: var(--ink-primary); }
+    .rule-muted { border-color: var(--rule-color); }
+    .rule-dotted { border-bottom: 1px dotted var(--rule-dotted); }
+    .paper-tint { background-color: var(--paper-shade); }
+    .paper-bright { background-color: var(--paper-light); }
 
-        }
-    </script>
+    /* Mechanical Typewriter Links & Buttons */
+    .tw-link {
+      color: var(--ink-blueprint);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: background-color 0.1s linear, color 0.1s linear;
+    }
+    .tw-link:hover {
+      background-color: var(--ink-blueprint);
+      color: var(--paper-light);
+      text-decoration: none;
+    }
+
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--ink-primary);
+      background-color: transparent;
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.1s linear, color 0.1s linear;
+    }
+    .tw-btn:hover {
+      background-color: var(--ink-primary);
+      color: var(--paper-light);
+    }
+
+    .tw-btn-blue {
+      border-color: var(--ink-blueprint);
+      color: var(--ink-blueprint);
+    }
+    .tw-btn-blue:hover, .tw-btn-blue.active {
+      background-color: var(--ink-blueprint);
+      color: var(--paper-light);
+    }
+
+    /* Rubber Stamp Badge */
+    .stamp-mark {
+      display: inline-block;
+      border: 1.5px solid var(--ink-blueprint);
+      color: var(--ink-blueprint);
+      padding: 0.1rem 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Rendered Markdown Document Styling */
+    .md-typed h1, .md-typed h2, .md-typed h3 {
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 1rem;
+      margin-bottom: 0.45rem;
+    }
+    .md-typed h1 { font-size: 1.15rem; border-bottom: 1px solid var(--ink-primary); padding-bottom: 0.2rem; }
+    .md-typed h2 { font-size: 1.02rem; border-bottom: 1px dashed var(--rule-dotted); padding-bottom: 0.15rem; }
+    .md-typed h3 { font-size: 0.92rem; color: var(--ink-blueprint); }
+    .md-typed p { margin-bottom: 0.75rem; font-size: 0.88rem; }
+    .md-typed ul { list-style-type: none; padding-left: 1.25rem; margin-bottom: 0.75rem; font-size: 0.88rem; }
+    .md-typed ul li::before { content: "* "; margin-left: -1.1rem; font-weight: 700; color: var(--ink-blueprint); }
+    .md-typed ol { list-style-type: decimal; padding-left: 1.4rem; margin-bottom: 0.75rem; font-size: 0.88rem; }
+    .md-typed li { margin-bottom: 0.3rem; }
+    .md-typed a { color: var(--ink-blueprint); text-decoration: underline; }
+    .md-typed blockquote {
+      border-left: 2px solid var(--ink-blueprint);
+      padding-left: 0.85rem;
+      margin: 0.75rem 0;
+      color: var(--ink-faded);
+      font-style: italic;
+    }
+    .md-typed code:not(pre code) {
+      background-color: var(--paper-shade);
+      border: 1px solid var(--rule-color);
+      padding: 0.05rem 0.3rem;
+      font-size: 0.84em;
+      color: var(--ink-primary);
+    }
+    .md-typed pre {
+      background-color: #26231f;
+      color: #ebe0cc;
+      border: 1px solid var(--ink-primary);
+      padding: 0.85rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin: 0.75rem 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper-shade); }
+    ::-webkit-scrollbar-thumb { background: var(--ink-faded); }
+
+    /* Print / PDF Styling — Crisp Typewritten Sheet */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .typewriter-sheet {
+        max-width: 100% !important;
+        margin: 0 !important;
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0.4in !important;
+      }
+      .no-print { display: none !important; }
+      .stamp-mark { border-color: #000000 !important; color: #000000 !important; }
+      .ink-blue, .tw-link { color: #000000 !important; text-decoration: none !important; }
+      section, article { break-inside: avoid; }
+    }
+  </style>
 </head>
-
 <body>
-    <h1 align="center" id="eventTitle">Esemény neve</h1>
-    <h2 align="center" id="versenyNeve">Befutó idő rögzítés</h2>
 
-    <form onsubmit="handleSubmit(event)">
-        <label for="newTitle">Esemény nevének cseréje:</label>
-        <input type="text" id="newTitle" name="newTitle" required>
-        <input type="submit" value="Beküldés">
-    </form>
-    
+  <!-- Mechanical Status Notice (Replaces alert()) -->
+  <div id="status-bar" class="fixed bottom-4 right-4 z-50 hidden px-3.5 py-2 border border-black paper-bright text-xs font-bold uppercase tracking-wider no-print">
+    <span class="ink-blue">[OK]</span> <span id="status-text">COPIED TO CLIPBOARD</span>
+  </div>
 
-    <!--IDOK-->
-    <div id="pontosIdo"><strong>Pontos idő:</strong> N/A</div>
-    <div id="rajtIdo"><strong>Rajt ideje:</strong> N/A</div>
-    <div id="utolso"><strong>Utolsó idő: </strong></div>
+  <!-- ========================================================================
+       MAIN TYPEWRITTEN CV SHEET
+       ======================================================================== -->
+  <main class="typewriter-sheet">
 
-
-    <!--START GOMB-->
-    <button onclick="logstart()" style="display: block;" id="logStartGomb">START</button>
-
-
-    <!--TARTALOM-->
-    <div id="tartalom" style="display: none;">
-
-
-    <!--LOG GOMB-->
-    <button onclick="logolas()" id="logGomb">BEFUTÓ</button><br>
-	
-
-    <div id="csoportLog"></div>
-    IDŐK:<br>
-    <button onclick="ExportToExcel('xlsx')">Táblázat exportálása Excelbe</button>
-    <table id="logHelye" class="table" border="1">
-        <tr>
-            <th>Sorszám</th>
-            <th>Beérkezés ideje</th>
-            <th>Időtartam</th>
-            <!--<th>Rajtszám</th>-->
-            <th>Különbség</th>
-        </tr>
-    </table>
-
+    <!-- 1. TOP METADATA STRIP -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-5 border-b border-dashed rule-muted text-xs ink-faded">
+      <div>DOC REF: <strong class="ink-primary">VSUMPI-CV-2026</strong> // LOC: <strong class="ink-primary">PÉCEL / FÓT / BUDAPEST, HU</strong></div>
+      <div class="flex items-center gap-2 no-print">
+        <span>FORMAT:</span>
+        <button type="button" id="btn-view-formatted" onclick="setCvFormat('formatted')" class="tw-btn tw-btn-blue active">[TYPED CV]</button>
+        <button type="button" id="btn-view-markdown" onclick="setCvFormat('markdown')" class="tw-btn">[MARKDOWN .MD]</button>
+      </div>
     </div>
-    <!-- Copyright - Szerzőijogok
-    <div class="copyright" align="center"></div>
-     -->
 
+    <!-- 2. TYPED DOSSIER MASTHEAD -->
+    <header class="pb-6 mb-7 border-b-2 rule-solid">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <div class="mb-2">
+            <span class="stamp-mark">CURRICULUM VITAE</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight uppercase">
+            ZSOMBOR VARGA <span class="ink-blue text-lg sm:text-2xl font-normal">(@vsumpi)</span>
+          </h1>
+          <p class="text-sm sm:text-base font-bold mt-1 ink-faded">
+            IT Service Desk Administrator
+          </p>
+        </div>
 
+        <!-- Direct Links & Print Action -->
+        <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 text-xs sm:text-sm no-print">
+          <div>
+            <span class="ink-faded">LINKEDIN -&gt;</span>
+            <a href="https://www.linkedin.com/in/vsumpi/" target="_blank" rel="noopener noreferrer" class="tw-link font-bold">linkedin.com/in/vsumpi</a>
+          </div>
+          <div>
+            <span class="ink-faded">GITHUB   -&gt;</span>
+            <a href="https://github.com/vsumpi" target="_blank" rel="noopener noreferrer" class="tw-link font-bold">github.com/vsumpi</a>
+          </div>
+          <div class="pt-1 flex items-center gap-2">
+            <button type="button" onclick="copyContact()" class="tw-btn">[+] COPY CONTACT</button>
+            <button type="button" onclick="window.print()" class="tw-btn tw-btn-blue">[#] PRINT / SAVE PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <p class="mt-4 text-sm sm:text-[0.92rem] leading-relaxed max-w-3xl">
+        Hands-on IT Service Desk Administrator experienced in L1/L2 technical support, SLA-driven Jira Service Management (JSM), multi-platform MDM (Intune, Jamf, Apple Business Manager), and Microsoft 365 / Hybrid Active Directory administration. Focused on proactive priority management, AI-assisted workflow automation, and going the extra mile to build strong working relationships with end users.
+      </p>
+    </header>
+
+    <!-- 3A. FORMATTED TWO-COLUMN CV VIEW -->
+    <div id="cv-formatted-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- LEFT MARGIN COLUMN: COMPETENCIES, EDUCATION & LANGUAGES (4 cols on desktop) -->
+      <aside class="lg:col-span-4 space-y-6 lg:border-r lg:pr-6 rule-muted">
+
+        <!-- CORE COMPETENCIES & STACK -->
+        <section>
+          <h2 class="text-xs font-bold uppercase tracking-widest pb-1 mb-2.5 border-b rule-solid ink-blue">
+            // CORE COMPETENCIES
+          </h2>
+          <div class="space-y-2.5 text-xs sm:text-[0.82rem]">
+            <div>
+              <div class="font-bold"><span class="ink-blue">[*]</span> MDM &amp; ENDPOINTS</div>
+              <div class="ink-faded pl-4">Microsoft Intune, Jamf, Apple Business Manager (ABM), Windows &amp; macOS</div>
+            </div>
+            <div>
+              <div class="font-bold"><span class="ink-blue">[*]</span> IDENTITY &amp; COLLAB</div>
+              <div class="ink-faded pl-4">Microsoft 365 Admin, Entra ID, Hybrid Active Directory, Teams, Slack, Meeting Room AV</div>
+            </div>
+            <div>
+              <div class="font-bold"><span class="ink-blue">[*]</span> ITSM &amp; AUTOMATION</div>
+              <div class="ink-faded pl-4">Jira, Jira Service Management (JSM), JSM Assets, GenAI &amp; LLM Workflow Tools</div>
+            </div>
+            <div>
+              <div class="font-bold"><span class="ink-blue">[*]</span> FIELD &amp; STUDIO OPS</div>
+              <div class="ink-faded pl-4">On-Site Walk-Up &amp; Field Support (Category B Driving), Live Broadcast &amp; Web Radio Tech</div>
+            </div>
+            <div>
+              <div class="font-bold"><span class="ink-blue">[*]</span> APPROACH</div>
+              <div class="ink-faded pl-4">Structured Priority Queues, Adaptability, Diplomatic Communication, Building Systems from Scratch</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION & CREDENTIALS -->
+        <section>
+          <h2 class="text-xs font-bold uppercase tracking-widest pb-1 mb-2.5 border-b rule-solid ink-blue">
+            // EDUCATION &amp; CREDENTIALS
+          </h2>
+          <div class="space-y-3 text-xs sm:text-[0.82rem]">
+            <div>
+              <div class="font-bold">Informatikai rendszer- és alkalmazás-üzemeltető technikus</div>
+              <div class="ink-faded">OKJ 5 0612 12 02 — Passed with 94% score</div>
+            </div>
+            <div class="pt-2 border-t border-dashed rule-muted">
+              <div class="font-bold">Óbudai Egyetem (ÓE-NIK)</div>
+              <div class="ink-faded">Computer Science Engineering BSc (Studies currently on hold)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LANGUAGES -->
+        <section>
+          <h2 class="text-xs font-bold uppercase tracking-widest pb-1 mb-2.5 border-b rule-solid ink-blue">
+            // LANGUAGES
+          </h2>
+          <div class="space-y-1.5 text-xs sm:text-[0.82rem]">
+            <div class="flex justify-between border-b border-dotted rule-muted pb-1">
+              <span class="font-bold">HUNGARIAN</span>
+              <span class="ink-faded">Native</span>
+            </div>
+            <div class="flex justify-between pt-0.5">
+              <span class="font-bold">ENGLISH</span>
+              <span class="ink-faded">Professional Working Proficiency</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- MAIN TYPED COLUMN: PROFESSIONAL EXPERIENCE (8 cols on desktop) -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- SECTION I // PROFESSIONAL EXPERIENCE -->
+        <section id="experience">
+          <div class="flex items-baseline justify-between border-b-2 rule-solid pb-1 mb-4">
+            <h2 class="text-base sm:text-lg font-bold uppercase tracking-wider">
+              SECTION I // PROFESSIONAL EXPERIENCE
+            </h2>
+            <span class="text-xs ink-faded">[CAREER LOG]</span>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Role 1 -->
+            <article class="pb-5 border-b border-dashed rule-muted">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-base font-bold uppercase">
+                  IT Service Desk Administrator
+                </h3>
+                <span class="text-xs font-bold ink-blue">[NOV 2026 – PRESENT]</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold ink-faded mb-2.5">
+                Eurowag (WebEye) — Fót, Hungary (COO Organization)
+              </div>
+              <ul class="text-xs sm:text-[0.85rem] space-y-1.5 pl-4">
+                <li><span class="font-bold mr-1">-&gt;</span>Hands-on L1/L2 IT Service Desk support managing SLA-driven tickets and incidents in Jira and Jira Service Management (JSM).</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Administer Microsoft 365, Entra ID, Hybrid Active Directory, Teams, Slack, and multi-platform MDM (Intune, Jamf, Apple Business Manager).</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Manage hardware inventory in JSM Assets through direct, user-facing verification—turning routine asset audits into opportunities to resolve issues and build trust.</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Support office meeting room AV systems, provide on-site walk-up support, assist HQ with Service Desk projects, and build internal GenAI/LLM tools to streamline daily workflows.</li>
+              </ul>
+            </article>
+
+            <!-- Role 2 -->
+            <article class="pb-5 border-b border-dashed rule-muted">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-base font-bold uppercase">
+                  Studio Technician &amp; IT Systems Administrator
+                </h3>
+                <span class="text-xs font-bold ink-faded">[2025 – OCT 2026]</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold ink-faded mb-2.5">
+                Nemzeti Tehetséggondozó Nonprofit Kft. (NTGN) — Budapest, Hungary
+              </div>
+              <ul class="text-xs sm:text-[0.85rem] space-y-1.5 pl-4">
+                <li><span class="font-bold mr-1">-&gt;</span>Led broadcast studio audio/video operations and web radio infrastructure, operating largely as a solo technical crew alongside experienced live television professionals.</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Supported 100+ endpoints and assisted with the migration from on-premises Active Directory to a Hybrid AD and Microsoft 365 environment.</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Designed and built technical workflows and small-scale systems from scratch to keep production and office operations running smoothly.</li>
+              </ul>
+            </article>
+
+            <!-- Role 3 -->
+            <article class="pb-5 border-b border-dashed rule-muted">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-base font-bold uppercase">
+                  IT Support
+                </h3>
+                <span class="text-xs font-bold ink-faded">[HUNGARY]</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold ink-faded mb-2.5">
+                IAKOS — Hungary
+              </div>
+              <ul class="text-xs sm:text-[0.85rem] space-y-1.5 pl-4">
+                <li><span class="font-bold mr-1">-&gt;</span>Delivered adaptable, bilingual (Hungarian–English) technical support and diplomatic partner communications across international operations.</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Supported Linux-based gaming/casino platform operations and back-office CRM systems, including regular driving across Hungary for on-site hardware and field support.</li>
+              </ul>
+            </article>
+
+            <!-- Role 4 -->
+            <article>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 class="text-sm sm:text-base font-bold uppercase">
+                  Service Desk Assistant (Dual Vocational Program)
+                </h3>
+                <span class="text-xs font-bold ink-faded">[HUNGARY]</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold ink-faded mb-2.5">
+                MOL Group — Hungary
+              </div>
+              <ul class="text-xs sm:text-[0.85rem] space-y-1.5 pl-4">
+                <li><span class="font-bold mr-1">-&gt;</span>High school dual-education placement providing high-volume on-site walk-up L1 support for internal enterprise staff.</li>
+                <li><span class="font-bold mr-1">-&gt;</span>Focused on clear user communication, ticket triage, timekeeping, and support scheduling.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+      </div>
     </div>
-    <script>
-    function handleSubmit(event) {
-        event.preventDefault();
-        const newTitle = document.getElementById("newTitle").value;
-        document.title = newTitle;
-        document.getElementById("eventTitle").textContent = newTitle;
-        }
-    </script>
+
+    <!-- 3B. RAW & RENDERED MARKDOWN CV VIEW (Toggled via top bar) -->
+    <section id="cv-markdown-view" class="hidden no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-dashed rule-muted">
+        <div class="text-xs font-bold uppercase ink-blue">
+          // MARKDOWN SOURCE: VSUMPI-CV.MD (EDITABLE &amp; EXPORTABLE)
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-md-submode" onclick="toggleMdSubmode()" class="tw-btn">[PREVIEW RENDERED .MD]</button>
+          <button type="button" onclick="copyCvMarkdown()" class="tw-btn tw-btn-blue">[+] COPY .MD</button>
+        </div>
+      </div>
+
+      <textarea id="cv-md-textarea" rows="24"
+        class="w-full p-3.5 border rule-solid paper-bright text-xs sm:text-[0.82rem] leading-relaxed focus:outline-none resize-y"
+        spellcheck="false"></textarea>
+
+      <div id="cv-md-rendered" class="hidden p-4 border rule-solid paper-bright md-typed"></div>
+    </section>
+
+    <!-- 4. FOOTER & GITHUB PAGES CNAME REROUTE NOTE -->
+    <footer class="mt-10 pt-4 border-t-2 rule-solid text-xs ink-faded flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        END OF CURRICULUM VITAE // ZSOMBOR VARGA (@vsumpi) // <span id="year"></span>
+      </div>
+      <div class="no-print">
+        GH-PAGES REROUTE: Add root <code class="px-1 border rule-muted paper-tint ink-primary">CNAME</code> file with your custom domain + configure DNS A/CNAME records.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       CV MARKDOWN DATA & LOGIC
+       ======================================================================== -->
+  <script>
+    const CV_MARKDOWN_SOURCE = `# ZSOMBOR VARGA (@vsumpi)
+**IT Service Desk Administrator**
+Location: Pest, Hungary
+LinkedIn: https://www.linkedin.com/in/vsumpi/
+GitHub: https://github.com/vsumpi
+
+---
+
+## SUMMARY
+Hands-on IT Service Desk Administrator experienced in L1/L2 technical support, SLA-driven Jira Service Management (JSM), multi-platform MDM (Intune, Jamf, Apple Business Manager), and Microsoft 365 / Hybrid Active Directory administration. Focused on proactive priority management, AI-assisted workflow automation, and going the extra mile to build strong working relationships with end users.
+
+---
+
+## PROFESSIONAL EXPERIENCE
+
+### IT Service Desk Administrator — Eurowag (WebEye)
+*Nov 2026 – Present | Fót, Hungary (COO Organization)*
+* Hands-on L1/L2 IT Service Desk support managing SLA-driven tickets and incidents in Jira and Jira Service Management (JSM).
+* Administer Microsoft 365, Entra ID, Hybrid Active Directory, Teams, Slack, and multi-platform MDM (Intune, Jamf, Apple Business Manager).
+* Manage hardware inventory in JSM Assets through direct, user-facing verification—turning routine asset audits into opportunities to resolve issues and build trust.
+* Support office meeting room AV systems, provide on-site walk-up support, assist HQ with Service Desk projects, and build internal GenAI/LLM tools to streamline daily workflows.
+
+### Studio Technician & IT Systems Administrator — Nemzeti Tehetséggondozó Nonprofit Kft. (NTGN)
+*2025 – Oct 2026 | Budapest, Hungary*
+* Led broadcast studio audio/video operations and web radio infrastructure, operating largely as a solo technical crew alongside experienced live television professionals.
+* Supported 100+ endpoints and assisted with the migration from on-premises Active Directory to a Hybrid AD and Microsoft 365 environment.
+* Designed and built technical workflows and small-scale systems from scratch to keep production and office operations running smoothly.
+
+### IT Support — IAKOS
+*Hungary*
+* Delivered adaptable, bilingual (Hungarian–English) technical support and diplomatic partner communications across international operations.
+* Supported Linux-based gaming/casino platform operations and back-office CRM systems, including regular driving across Hungary for on-site hardware and field support.
+
+### Service Desk Assistant (Dual Vocational Program) — MOL Group
+*Hungary*
+* High school dual-education placement providing high-volume on-site walk-up L1 support for internal enterprise staff.
+* Focused on clear user communication, ticket triage, timekeeping, and support scheduling.
+
+---
+
+## CORE COMPETENCIES
+* **MDM & Endpoints:** Microsoft Intune, Jamf, Apple Business Manager (ABM), Windows & macOS
+* **Identity & Collab:** Microsoft 365 Admin, Entra ID, Hybrid Active Directory, Teams, Slack, Meeting Room AV
+* **ITSM & Automation:** Jira, Jira Service Management (JSM), JSM Assets, GenAI & LLM Workflow Tools
+* **Field & Studio Ops:** On-Site Walk-Up & Field Support (Category B Driving), Live Broadcast & Web Radio Tech
+* **Approach:** Structured Priority Queues, Adaptability, Diplomatic Communication, Building Systems from Scratch
+
+---
+
+## EDUCATION & CREDENTIALS
+* **Informatikai rendszer- és alkalmazás-üzemeltető technikus** — OKJ 5 0612 12 02 (Passed with 94% score)
+* **Óbudai Egyetem (ÓE-NIK)** — Computer Science Engineering BSc (Studies currently on hold)
+
+## LANGUAGES
+* **Hungarian:** Native
+* **English:** Professional Working Proficiency`;
+
+    let mdPreviewActive = false;
+
+    function showStatus(message) {
+      const statusBar = document.getElementById("status-bar");
+      const statusText = document.getElementById("status-text");
+      statusText.textContent = message;
+      statusBar.classList.remove("hidden");
+      clearTimeout(window.__statusTimer);
+      window.__statusTimer = setTimeout(() => {
+        statusBar.classList.add("hidden");
+      }, 2400);
+    }
+
+    function copyPlainText(text, label) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        showStatus(label || "COPIED TO CLIPBOARD");
+      } catch (err) {
+        showStatus("COPY FAILED");
+      }
+      document.body.removeChild(helper);
+    }
+
+    function copyContact() {
+      copyPlainText(
+        "Zsombor Varga — IT Service Desk Administrator | LinkedIn: https://www.linkedin.com/in/vsumpi/ | GitHub: https://github.com/vsumpi",
+        "CONTACT DETAILS COPIED"
+      );
+    }
+
+    function setCvFormat(format) {
+      const formattedView = document.getElementById("cv-formatted-view");
+      const markdownView = document.getElementById("cv-markdown-view");
+      const btnFormatted = document.getElementById("btn-view-formatted");
+      const btnMarkdown = document.getElementById("btn-view-markdown");
+
+      if (format === "markdown") {
+        formattedView.classList.add("hidden");
+        markdownView.classList.remove("hidden");
+        btnFormatted.classList.remove("tw-btn-blue", "active");
+        btnMarkdown.classList.add("tw-btn-blue", "active");
+      } else {
+        markdownView.classList.add("hidden");
+        formattedView.classList.remove("hidden");
+        btnMarkdown.classList.remove("tw-btn-blue", "active");
+        btnFormatted.classList.add("tw-btn-blue", "active");
+      }
+    }
+
+    function toggleMdSubmode() {
+      const textarea = document.getElementById("cv-md-textarea");
+      const rendered = document.getElementById("cv-md-rendered");
+      const btn = document.getElementById("btn-md-submode");
+
+      mdPreviewActive = !mdPreviewActive;
+
+      if (mdPreviewActive) {
+        rendered.innerHTML = marked.parse(textarea.value);
+        textarea.classList.add("hidden");
+        rendered.classList.remove("hidden");
+        btn.textContent = "[EDIT RAW .MD]";
+        btn.classList.add("tw-btn-blue", "active");
+      } else {
+        rendered.classList.add("hidden");
+        textarea.classList.remove("hidden");
+        btn.textContent = "[PREVIEW RENDERED .MD]";
+        btn.classList.remove("tw-btn-blue", "active");
+      }
+    }
+
+    function copyCvMarkdown() {
+      const textarea = document.getElementById("cv-md-textarea");
+      copyPlainText(textarea.value, "MARKDOWN CV COPIED");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("cv-md-textarea").value = CV_MARKDOWN_SOURCE;
+    });
+  </script>
 </body>
-
 </html>
